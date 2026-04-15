@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mateo Balestra — Writing e-Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F4F0;
+    --bg-card: #FFFFFF;
+    --text: #1A1A1A;
+    --text-muted: #6B6560;
+    --accent: #2C4A3E;
+    --accent-light: #3D6B5A;
+    --accent-wash: #E8EFEC;
+    --border: #DDD8D0;
+    --border-light: #EBE8E3;
+    --highlight: #C4A265;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans); background: var(--bg); color: var(--text);
+    line-height: 1.7; font-size: 15px; -webkit-font-smoothing: antialiased;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(246,244,240,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-light); transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 32px;
+  }
+  .nav-logo { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-muted); font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border-radius: 6px; transition: all 0.2s; letter-spacing: 0.02em;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); background: var(--accent-wash); }
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 32px 80px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 20% 80%, rgba(44,74,62,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 20%, rgba(196,162,101,0.06) 0%, transparent 60%);
+  }
+  .hero-content { position: relative; max-width: 720px; }
+  .hero-label {
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent); background: var(--accent-wash);
+    padding: 6px 16px; border-radius: 20px; margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(38px, 6vw, 64px); font-weight: 700;
+    line-height: 1.1; letter-spacing: -0.03em; color: var(--text); margin-bottom: 20px;
+    opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p {
+    font-size: 17px; color: var(--text-muted); max-width: 520px;
+    margin: 0 auto 36px; line-height: 1.7;
+    opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+  }
+  .hero-meta {
+    display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .hero-meta span { font-size: 12px; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+  .hero-meta span strong { color: var(--text); display: block; font-size: 14px; text-transform: none; letter-spacing: 0; margin-top: 2px; }
+  section { padding: 80px 32px; }
+  section:nth-child(odd) { background: var(--bg); }
+  section:nth-child(even) { background: var(--bg-card); }
+  .section-inner { max-width: 820px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .section-title { font-family: var(--serif); font-size: clamp(28px, 4vw, 40px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .section-subtitle { font-size: 15px; color: var(--text-muted); margin-bottom: 40px; max-width: 600px; }
+  .doc-card {
+    background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 12px;
+    padding: 48px; margin-bottom: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  section:nth-child(even) .doc-card { background: var(--bg); border-color: var(--border); }
+  .doc-card h3 {
+    font-family: var(--serif); font-size: 22px; font-weight: 700; margin-bottom: 24px;
+    letter-spacing: -0.01em; padding-bottom: 16px; border-bottom: 1px solid var(--border-light);
+  }
+  .doc-card p { margin-bottom: 16px; line-height: 1.85; font-size: 14.5px; text-indent: 2em; }
+  .doc-card p:last-child { margin-bottom: 0; }
+  .doc-card .works-cited { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-light); }
+  .doc-card .works-cited h4 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 16px; text-align: center; }
+  .doc-card .wc-entry { padding-left: 36px; text-indent: -36px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.75; }
+  .artifact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 700px) { .artifact-grid { grid-template-columns: 1fr; } }
+  .artifact-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 32px; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+  }
+  .artifact-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+  .artifact-card .a-tag {
+    display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--highlight); background: rgba(196,162,101,0.12);
+    padding: 4px 10px; border-radius: 4px; margin-bottom: 12px;
+  }
+  .artifact-card h4 { font-family: var(--serif); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .artifact-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+  .notes-block, .brainstorm-block { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 36px 40px; }
+  .notes-block h4, .brainstorm-block h4 { font-family: var(--sans); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin: 24px 0 10px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .notes-block h4:first-child, .brainstorm-block h4:first-child { margin-top: 0; }
+  .note-line, .b-line { font-size: 14px; line-height: 1.7; margin-bottom: 4px; padding-left: 8px; }
+  .note-line.example { font-style: italic; color: var(--text-muted); padding-left: 16px; }
+  .note-line.sub { padding-left: 28px; font-size: 13.5px; }
+  .note-line strong, .b-line strong { color: var(--text); }
+  .note-takeaway { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-light); font-style: italic; font-size: 14px; color: var(--text-muted); }
+  .b-line.indent { padding-left: 28px; font-size: 13.5px; }
+  .b-angle { margin: 12px 0; padding: 12px 16px; background: rgba(44,74,62,0.04); border-radius: 6px; border-left: 3px solid var(--accent-light); }
+  .b-angle strong { font-size: 13px; display: block; margin-bottom: 2px; }
+  .b-angle span { font-size: 13px; color: var(--text-muted); }
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+    align-items: flex-start; justify-content: center;
+    padding: 60px 24px; overflow-y: auto;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--bg-card); border-radius: 16px; max-width: 780px; width: 100%;
+    padding: 48px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    animation: fadeUp 0.3s ease;
+  }
+  .modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--text-muted); line-height: 1; transition: color 0.2s; }
+  .modal-close:hover { color: var(--text); }
+  footer { text-align: center; padding: 40px 32px; border-top: 1px solid var(--border-light); font-size: 13px; color: var(--text-muted); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 600px) {
+    .doc-card { padding: 28px 20px; }
+    .modal { padding: 28px 20px; }
+    .nav-links a { font-size: 11px; padding: 6px 8px; }
+    .notes-block, .brainstorm-block { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+<nav id="nav"><div class="nav-inner"><div class="nav-logo">MB</div><div class="nav-links"><a href="#home">Home</a><a href="#essay">Essay</a><a href="#artifacts">Artifacts</a><a href="#reflection">Reflection</a></div></div></nav>
+
+<section class="hero" id="home"><div class="hero-content">
+  <div class="hero-label">Writing e-Portfolio &middot; Spring 2026</div>
+  <h1>Mateo <em>Balestra</em></h1>
+  <p>A collection of compositions exploring genre, composing practices, and rhetorical strategy&mdash;developed through Research, Genre, and Context.</p>
+  <div class="hero-meta">
+    <span>Course<strong>RGC &mdash; Dr. Kay</strong></span>
+    <span>Major<strong>Industrial Engineering</strong></span>
+    <span>University<strong>Florida State University</strong></span>
+  </div>
+</div></section>
+
+<section id="essay"><div class="section-inner">
+  <div class="reveal"><div class="section-label">Revised Major Project</div><div class="section-title">Evaluating Emerging Peptide Therapies in Clinical Practice</div><div class="section-subtitle">Globally revised exploratory essay with added Works Cited page, corrected citations, and refined argumentation.</div></div>
+  <div class="doc-card reveal"><h3>Exploratory Essay</h3>
+    <p>In 2023 Ozempic, the popular diabetes medication, became a cultural phenomenon, boasting dramatic weight loss results while gaining the endorsement of celebrities translating to everyday consumers alike. The drug went on to help Novo Nordisk clear $14 billion in revenue that year, and it became clear that peptide-based therapy was the future. Peptide therapies have since rapidly transformed clinicians&rsquo; approach to treating conditions varying from obesity and metabolic disorders to tissue repair and even cognitive decline. A peptide is a chain of amino acids (2&ndash;50 residues) that mimics naturally occurring biological signals, allowing for unmatched precision and minimal side effects, traits that are rare in normal pharma drugs. As demand has increased for these compounds, clinicians find themselves navigating a world divided between FDA-approved drugs and prescribing promising &ldquo;miracle&rdquo; compounds available on the grey market. All while the very research chemicals deemed &ldquo;not safe&rdquo; are undergoing clinical trials to then be marketed to the public for an exponentially higher price tag.</p>
+    <p>This research paper focuses on the discourse community of health professionals and clinical prescribers who find themselves at the forefront of the peptide therapy storm. With a focus on three distinct peptides: retatrutide&mdash;for metabolic disorders and weight loss, Body Protection Compound (BPC-157)&mdash;for tissue repair and athletic recovery, and Cerebrolysin&mdash;for nootropics and cognitive repair. The clinicians hold a uniquely challenging position in modern healthcare, walking the fine line of cutting-edge biomedical research and inconsistent regulation, all while having to balance an increase in patient demand fueled by the wellness industry and social media testimonials. Peptide therapy prescribers must synthesize emerging research from international journals, navigate FDA approval timelines that sometimes defy logical explanation, weigh the quality assurance risks of compounding pharmacies against patient desperation for treatment, and make prescribing decisions that could expose them to both professional liability and ethical scrutiny. Understanding how this community evaluates evidence, balances innovation against safety, and develops prescribing criteria has become essential as peptide therapies move from the margins of experimental medicine into mainstream clinical practice.</p>
+    <p>This investigation seeks to answer a critical question for these clinicians: when evaluating emerging peptide therapies such as retatrutide, BPC-157, and nootropic peptides, what criteria should determine which patients receive which treatments, and what are the genuine advantages and disadvantages of each amino acid chain? This question has become urgent because FDA approval patterns for peptides have proven inconsistent&mdash;BPC-157, for example, enjoyed years of FDA certification before being abruptly removed from approved lists, raising questions about whether the FDA has patients in its best interest or if the commercialization of drugs is deemed more important. In addition, the rapid growth of off-label peptide use through grey-market compounding pharmacies has created a parallel healthcare economy operating outside traditional safety oversight, and for the first time in American history it is seen as non-taboo. This paper aims to exemplify how clinicians can provide patients access to life-changing therapies while maintaining standard practice compliances with the FDA.</p>
+    <p>Answering the research question, I conducted a systematic review of sources across academic research, clinical practice guidelines, and practitioner perspectives published between 2022 and 2025. This three-year window has seen the most rapid development in peptide therapies going mainstream while also maintaining credibility in studies with multiple peer reviews and personal vouch.</p>
+    <p>This research draws on high-impact peer-reviewed journals including Signal Transduction and Targeted Therapy, Pharmaceutics, and MedComm, supplemented by clinical reference material from GlobalRPh and regulatory insights from the Huberman Lab podcast hosted by Stanford neuroscientist Dr. Andrew Huberman and with guest speaker and medicine practitioner Dr. Craig Koniver. The academic journals provide rigorous backtesting and comprehensive literature reviews, meanwhile clinical references capture real-world prescribing considerations. Huberman Lab podcast offered a unique perspective on the regulatory controversies that journals typically avoid, this is due to conflicts of interest with health administrations that fund the journals or their respective hospitals. This multi-tier approach firms the idea that clinical decision-making requires collecting evidence across credibility hierarchies and repeatedly backtesting your sources.</p>
+    <p>Peptides are short amino acid chains of 2&ndash;50 residues that offer therapeutic precision by targeting specific receptors without widespread systemic effects (Wang et al., 2022). Their structural similarity to the body&rsquo;s naturally occurring signaling molecules allows for minimal immunogenicity&mdash;meaning they rarely trigger dangerous immune responses. In relation to retatrutide and GLP-1 peptides we can see dramatically fewer toxic profiles compared to conventional antimicrobials and antidiabetic drugs (Usmani et al., 2023). This combination of high specificity while maintaining low toxicity represents a fundamental therapeutic advantage over small-molecule drugs that often come with side effects and alter multiple biological pathways simultaneously.</p>
+    <p>However, peptides suffer from significant technical limitations. An inability to withstand stomach acid has made the compounds poor oral supplements, requiring frequent dosing and fewer applications (Wang et al., 2025). Due to modern advancements, chemical modifications now overcome these barriers: using the process of cyclization&mdash;which creates a protective ring structure that resists degradation, while PEGylation attaches polyethylene glycol molecules that extend half-life. These brilliant advances enable consumer friendly weekly dosing schedules for drugs like Ozempic, transforming peptide therapy into a clinically viable treatment modality (Wang et al., 2025). The evidence varies dramatically by peptide class, revealing clear tiers of clinical readiness. Retatrutide and other GLP-1 agonists demonstrate the strongest clinical foundation, targeting specific and multiple metabolic receptors to produce not just weight reduction but comprehensive metabolic improvements including better lipid profiles and glucose control (GlobalRPh, 2025). Commercial success based on Ozempic and related peptides have generated enormous pharmaceutical revenue while genuinely helping patients, a rare alignment of corporate profit and patient benefit (Han et al., 2025), with much more upside potential. The new GLP-1 agonist drugs appear to have fewer side effects and allow for muscle retention during treatment, helping the body stay from growing weak and unable to carry its own body weight. These medications represent a minimally toxic approach to obesity, avoiding cardiac complications and psychiatric side effects that came with earlier weight-loss drugs like fen-phen (GlobalRPh, 2025). Not all is perfect however as practical barriers remain significant: high costs restrict access to patients without premium insurance or substantial disposable income, and weight regain upon discontinuation suggests these drugs require indefinite use rather than a potential cure to the chronic disease.</p>
+    <p>BPC-157 has been a commonly used compound in sports and recovery, yet now it presents a regulatory paradox that exposes tensions between evidence and pharmaceutical economics. Clinical trials and testimonies suggest genuine benefits for tissue repair and athletic recovery, yet the compound lost FDA approval despite an established track record.</p>
+    <p>The redaction from the FDA list draws the conclusion that pharmaceutical companies orchestrated this removal to patent modified versions, raising questions about whether regulatory bodies serve patient welfare or corporate profits (Huberman Lab, 2024). This example aligns with BPC-157&rsquo;s &ldquo;need for more trial data&rdquo; even though years of prior approved use and proven benefits existed (Usmani et al., 2023). The regulatory flip-flop forces patients to seek BPC-157 through grey-market compounding pharmacies, creating quality control concerns and potentially threatening the livelihood of consumers. Clinicians also face an ethical dilemma: deny patients a potentially beneficial therapy based on questionable regulatory status, or prescribe through unofficial channels with accompanying risks, a dilemma that has the clinician either following the rules or going against the Hippocratic oath.</p>
+    <p>Nootropic peptides like Cerebrolysin represent the frontier of peptide therapy where promise exceeds evidence. Neurological applications show high binding rates to neural receptors, this suggests potential for treating conditions ranging from strokes to age-related cognitive decline (Han et al., 2025). Cerebrolysin&rsquo;s proposed mechanisms&mdash;promoting neuroplasticity (increasing the brain&rsquo;s ability to build new pathways) and neuronal survival&mdash;offer potential benefits for neurodegenerative conditions where conventional medicine provides limited options as well as significant side effects. However, the evidence base remains substantially thinner than for metabolic peptides. This forces clinicians considering nootropic peptides to operate in territory where scientific validation remains incomplete and clinical guidelines cannot emerge with confidence.</p>
+    <p>With over 80 different peptide therapies approved by the FDA, peptide therapy has moved from an experimental protocol to mainstream treatment, yet many of the most interesting treatments lack evidence strong enough to promote widespread support. The data varies so dramatically across peptide classes that standard prescribing criteria would be inappropriate and potentially dangerous at this time.</p>
+    <p>The multi-factor framework from this evidence shows the three sides to the peptide world: those with proven clinical and commercial success, those with proven success and administrative tampering, and those with promising claims yet not enough evidence. Patient treatment depends on failure of conventional therapies, cognitive capacity for informed consent, financial resources for potentially indefinite treatment, and tolerance for quality control risks with grey-market compounds, which together create a very complex conclusion for the clinicians to make. Meanwhile, peptide selection requires evaluating FDA approval status, clinical trial quality and quantity, mechanism-pathology alignment, individual risk-benefit ratios, and source verification protocols. The pharmaceutical industry dynamics are impossible to ignore when evaluating peptide therapy&rsquo;s clinical landscape. Successful peptides generate enormous revenue streams (Ozempic&mdash;14 billion in its first year), this creates a powerful incentive to control market access through patent manipulation and regulatory lobbying and influence (Han et al., 2025). The BPC-157 regulatory timeline shows that approval patterns may reflect a bias towards the pharmaceutical companies against the potential patients. While research limitations keep these claims from being concrete, long-term safety data remains absent for newer peptides, creating unknown risks that may only emerge after years of widespread use (Usmani et al., 2023). Nootropic peptides are dramatically under-researched when compared to the highly effective metabolic peptides. This is due to both funding priorities and assessment challenges in measuring cognitive changes. Nootropic peptide safety and efficacy research would determine whether compounds like Cerebrolysin deserve clinical use or remain experimental. The implementation of clinical practice would require decision trees for prescriptions, patient selection guidelines incorporating the multi-factor framework developed in this essay, and protocols for verifying source quality when FDA-approved options are unavailable. Government internal relations groups would also have to investigate FDA approval timelines for systematic patterns suggesting industry influence. Giving the public a better view of what is happening behind the scenes on why drugs like BPC-157 were removed from approved lists despite established safety records.</p>
+    <p>Peptides represent revolutionary therapeutic precision with demonstrated success for metabolic disorders and promising potential for tissue repair and cognitive enhancement, but the regulatory landscape and lack of sufficient research create genuine ethical dilemmas (Wang et al., 2025). Clinicians navigating this landscape must become sophisticated synthesizers of imperfect or missing information, looking at peer-reviewed evidence, regulatory requirements, and patient needs while advocating for clearer frameworks. This isn&rsquo;t speculative medicine&mdash;peptide therapy is an established and growing therapeutic modality that requires careful decision-making grounded in scientific evidence, transparency, and honesty in regard to regulatory tensions that complicate seemingly straightforward medical questions. As more peptides achieve approval and long-term data accumulates, clinical criteria will become clearer and ethical tensions may resolve. Until then, ensuring genuine patient understanding of risks and uncertainties and advocacy for regulatory reforms that align both pharmaceutical profits and patient welfare remains the responsibility for clinicians considering peptide therapies.</p>
+    <div class="works-cited"><h4>Works Cited</h4>
+      <div class="wc-entry">GlobalRPh. &ldquo;Emerging and Approved Therapeutic Peptides: Mechanisms, Clinical Uses, Safety Profiles.&rdquo; <em>GlobalRPh</em>, 2025, globalrph.com/2025/12/emerging-and-approved-therapeutic-peptides-mechanisms-clinical-uses/.</div>
+      <div class="wc-entry">Han, Xichen, et al. &ldquo;Peptide Drug: Design and Clinical Applications.&rdquo; <em>MedComm</em>, vol. 6, no. 3, 2025, onlinelibrary.wiley.com/doi/10.1002/mco2.70287.</div>
+      <div class="wc-entry">Huberman, Andrew, host. &ldquo;Peptides &amp; Hormone Therapies for Health, Performance &amp; Longevity.&rdquo; <em>Huberman Lab</em>, guest Dr. Craig Koniver, Spotify, 2024, open.spotify.com/episode/2rsS4aCKdbcalUDGC2XZLU.</div>
+      <div class="wc-entry">Usmani, Salman Sadullah, et al. &ldquo;Peptides as Therapeutic Agents: Challenges and Opportunities in Drug Design.&rdquo; <em>Pharmaceutics</em>, vol. 15, no. 10, 2023, pmc.ncbi.nlm.nih.gov/articles/PMC10609221/.</div>
+      <div class="wc-entry">Wang, Lei, et al. &ldquo;Therapeutic Peptides: Current Applications and Future Directions.&rdquo; <em>Signal Transduction and Targeted Therapy</em>, vol. 7, no. 1, 2022, www.nature.com/articles/s41392-022-00904-4.</div>
+      <div class="wc-entry">Wang, Yilong, et al. &ldquo;Advance in Peptide-Based Drug Development: Delivery Platforms, Therapeutics and Vaccines.&rdquo; <em>Signal Transduction and Targeted Therapy</em>, vol. 10, no. 1, 2025, www.nature.com/articles/s41392-024-02107-5.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="artifacts"><div class="section-inner">
+  <div class="reveal"><div class="section-label">Supporting Artifacts</div><div class="section-title">Composing Practices &amp; Skill Development</div><div class="section-subtitle">Two artifacts reflecting the planning and conceptual learning behind the revised essay.</div></div>
+  <div class="artifact-grid reveal">
+    <div class="artifact-card" onclick="openModal('brainstorm-modal')"><div class="a-tag">Artifact 1</div><h4>Brainstorm Notes</h4><p>Pre-writing notes mapping initial observations, angle pivots, key peptides, and discourse community identification. Click to view.</p></div>
+    <div class="artifact-card" onclick="openModal('notes-modal')"><div class="a-tag">Artifact 2</div><h4>Class Notes: Genre, Context &amp; Rhetoric</h4><p>Lecture notes on genre conventions, discourse community, and the ethos/logos/pathos framework. Click to view.</p></div>
+  </div>
+</div></section>
+
+<section id="reflection"><div class="section-inner">
+  <div class="reveal"><div class="section-label">Reflective Statement</div><div class="section-title">What I Learned About Writing</div><div class="section-subtitle">A reflection on genre awareness, composing process, and rhetorical strategy&mdash;and how revising the peptides essay brought all three together.</div></div>
+  <div class="doc-card reveal"><h3>Reflective Statement</h3>
+    <p>Before this course, I thought good writing was mostly about sounding smart. If you used big enough words and cited enough sources, the paper would work. That assumption got challenged almost immediately. What I have come to understand through the major projects in this course&mdash;particularly the exploratory research essay that I wrote on emerging peptide therapies&mdash;is that effective writing is not about vocabulary or volume. It is about making deliberate choices in genre awareness, composing practices, and rhetorical strategy. These three concepts became the backbone of how I approached every assignment, and revising the peptides paper for this portfolio forced me to see just how much each one shaped the final product.</p>
+    <p>The concept that reshaped my writing the most was genre. Early in the semester I treated every assignment the same way: find sources, write an introduction, dump information in the middle, and close it out. What I did not realize was that every genre has its own set of expectations and limitations, forcing the writer to orchestrate the paper in different ways. My peptides essay is written for a specific discourse community, clinical prescribers and health professionals navigating the peptide therapy landscape. Identifying that audience before I started writing changed everything. It meant that when I was tempted to go on tangents about compounding pharmacy regulations or genetic testing for peptide metabolism, I could pull myself back and ask whether that information served my reader. Most of the time it did not. Keeping the essay locked onto that discourse community forced conciseness in a way that I had never experienced before. Every paragraph had to justify its existence by moving the clinician closer to understanding the framework I was building. The genre of exploratory essays also taught me that not all questions need definitive answers. The essay allowed me to investigate, weigh competing evidence, and arrive at a multilayered conclusion rather than a simple one. A conclusion that wasn&rsquo;t just a simple yes or no. That was freeing because it matched the reality of peptide therapy: the field is messy, the regulation is inconsistent, and clinicians genuinely do not have clear-cut answers. Writing within the conventions of the genre let me reflect that complexity honestly instead of pretending I had it all figured out.</p>
+    <p>The second major skill I developed was in my composing process, specifically learning to plan and map out all my data and points before I start writing. The annotated bibliography was the assignment that taught me this. At first, I saw it as busywork&mdash;summarize six sources, check a few boxes, move on. But when I sat down to draft the essay, I realized that the annotated bibliography had already done the hardest part of the work for me. I knew which source provided the clinical data on GLP-1 agonists, which one gave me the regulatory controversy angle, and which one offered the credibility of a Stanford neuroscientist willing to question the FDA on a public platform. Having all of that laid out meant I was not scrambling for evidence mid-paragraph. I was executing a plan. My brainstorm notes took this even further. I mapped out structural decisions before writing a single sentence of the actual essay: open with the Ozempic hook because it is culturally relevant and immediately signals that peptides are not some fringe topics, use three peptides as case studies to show breadth, and close by empowering the clinician rather than lecturing them. I also documented what I chose to leave out&mdash;a detailed cost analysis, a deep dive into compounding pharmacy law, an FDA interview request that never got a response. Knowing what not to include turned out to be just as important as knowing what to include, and that is a composing lesson I did not expect to learn. When I revised the essay for this portfolio, that planning foundation made the revision process significantly smoother. I was not rethinking the argument. I was strengthening how I delivered it, tightening transitions, correcting citation formatting, and adding the Works Cited page that was missing from my original submission.</p>
+    <p>The third concept that elevated my writing was rhetorical strategy, particularly the importance of establishing credibility. In a paper about peptide therapies, I am not a doctor. I am not a pharmacist. I am a college student writing about a complex biomedical topic. That means every rhetorical move I make either builds or undermines my authority with the reader. I learned that using precise, field-specific vocabulary&mdash;terms like immunogenicity, cyclization, PEGylation, neuroplasticity&mdash;do more than make a sentence sound technical. These words signal to the reader that I have done the research, and I understand the science well enough to use language correctly, and that I am not just repeating information from a Google search. Pairing that vocabulary with properly cited peer-reviewed sources from journals like Signal Transduction and Targeted Therapy and MedComm reinforced that credibility. I also learned that credibility is not only about what you say but about how you handle what you do not know. In the section on nootropic peptides like Cerebrolysin, I could have oversold the evidence to make the paper sound more decisive. Instead, I acknowledged that the evidence base is substantially thinner than for metabolic peptides and that clinicians would be operating in territory where scientific validation remains incomplete. That honesty, paradoxically, made the paper more persuasive. A reader who trusts that you will tell them when the data is weak will also trust you when you tell them the data is strong.</p>
+    <p>Revising the peptides paper for this portfolio brought all three of these concepts together. The global revision was not about fixing commas or rewording sentences. It was about looking at the paper through the lens of genre, composing, and rhetorical strategy and asking whether each element was doing its job. The biggest structural change was adding the Works Cited page, which was the primary deduction on my original submission. That might seem like a small formatting fix, but it connects directly to ethos. A research paper without proper documentation undermines its own credibility regardless of how strong the argument is. I also corrected several errors that had slipped through&mdash;misspellings of Hippocratic, inconsistencies in how I referenced amino acid chain length, and small grammatical issues that weakened the professional tone I was trying to establish. Each of these corrections reinforced the lesson that credibility is cumulative. One typo might not sink a paper, but a pattern of carelessness tells the reader you were not careful with the details, and if you were not careful with the details, why should they trust your analysis?</p>
+    <p>Moving forward, these three skills will carry well beyond this course. As an industrial engineering student, I will be writing project proposals, technical reports, and presentations for audiences that range from professors to project teams to potential investors. Genre awareness will help me understand that a proposal to a professor requires different conventions than a pitch to a client. Composing with a plan&mdash;mapping out data, outlining structure, and staying concise&mdash;will keep my writing efficient and purposeful. Rhetorical strategy, the discipline of building credibility through precise language and honest handling of uncertainty, will be necessary in professional settings where I need the reader to trust my analysis enough to act on it. This course did not just teach me how to write a research paper. It taught me how to think about writing as a series of deliberate, audience-driven choices&mdash;that is a skill I will use for the rest of my career.</p>
+  </div>
+</div></section>
+
+<footer>Mateo Balestra &middot; Florida State University &middot; RGC &mdash; Dr. Kay &middot; Spring 2026</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="brainstorm-modal"><div class="modal">
+  <button class="modal-close" onclick="closeModal('brainstorm-modal')">&times;</button>
+  <div class="section-label">Artifact 1</div>
+  <div class="section-title" style="font-size:24px;margin-bottom:24px;">Brainstorm Notes: Peptide Therapies Research</div>
+  <div class="brainstorm-block">
+    <h4>Initial Observations &amp; Questions</h4>
+    <div class="b-line">&bull; Trigger: I saw Ozempic everywhere in 2023 &mdash; celebrity endorsements during the Superbowl, social media hype, $14B revenue</div>
+    <div class="b-line">&bull; Initial thought: Why is this drug everywhere? What makes peptides/GLP-1s different from traditional drugs?</div>
+    <div class="b-line">&bull; Quick research: Learned about peptides &mdash; short amino acid chains that mimic body&rsquo;s natural signals (noninvasive)</div>
+    <div class="b-line">&bull; Spark: FDA approves 80+ peptide drugs, but some (like BPC-157) are mysteriously removed&hellip; why?</div>
+    <h4>Narrowing the Focus</h4>
+    <div class="b-angle"><strong>First Angle: General overview of all peptides and their mechanisms</strong><span>Problem: Too broad, not compelling, no clear audience. &rarr; Pivot needed.</span></div>
+    <div class="b-angle"><strong>Second Angle: Celebrity/wellness industry exploitation of peptides</strong><span>Problem: Not specific enough, gets too cultural/social/conspiracy. &rarr; Pivot needed.</span></div>
+    <div class="b-angle" style="border-left-color:var(--highlight);"><strong>Third Angle (FINAL): FDA approves peptides, then suddenly removes them (BPC-157)</strong><span>Core tension: regulatory inconsistency. Who cares? Clinical prescribers &mdash; they&rsquo;re caught between regulation and patient demand.</span></div>
+    <h4>Key Peptides to Focus On</h4>
+    <div class="b-line"><strong>Retatrutide:</strong> GLP-3 metabolic/weight loss, newest innovation in the space</div>
+    <div class="b-line"><strong>BPC-157:</strong> Tissue repair, athletic recovery, FDA-approved then removed &mdash; main regulatory case study</div>
+    <div class="b-line"><strong>Cerebrolysin:</strong> Cognitive enhancement, neuroprotection, experimental &mdash; bridge between approved and grey-market</div>
+    <h4>Discourse Community</h4>
+    <div class="b-line">Primary audience: Clinical prescribers &amp; healthcare practitioners</div>
+    <div class="b-line indent">They decide what to recommend, face legal/ethical liability, and see the gap between research and FDA policy.</div>
+    <div class="b-line">Secondary: Patients, FDA regulators, wellness industry professionals, academic researchers.</div>
+    <div class="b-line indent">Why the clinicians? They&rsquo;re the decision-makers. Understanding how they evaluate peptides is crucial.</div>
+  </div>
+</div></div>
+
+<div class="modal-overlay" id="notes-modal"><div class="modal">
+  <button class="modal-close" onclick="closeModal('notes-modal')">&times;</button>
+  <div class="section-label">Artifact 2</div>
+  <div class="section-title" style="font-size:24px;margin-bottom:24px;">Class Notes: Genre, Context &amp; Rhetoric</div>
+  <div class="notes-block">
+    <h4>Genre</h4>
+    <div class="note-line">&mdash; genre = the type/category of writing (essay, blog, poster, report, etc.)</div>
+    <div class="note-line">&mdash; each genre has its own rules and expectations from the reader</div>
+    <div class="note-line">&mdash; an exploratory essay is NOT the same as a persuasive one &rarr; the genre tells you how much certainty you need</div>
+    <div class="note-line">&mdash; knowing your genre keeps you on track and prevents going off on tangents</div>
+    <div class="note-line example">ex: my peptides paper = exploratory essay &rarr; I can ask questions without needing a definitive answer, the goal is to investigate not to prove</div>
+    <div class="note-line">&mdash; genre also dictates format: MLA vs APA, tone (formal vs casual), structure</div>
+    <div class="note-line">&mdash; key takeaway: identify the genre FIRST, then write within its conventions</div>
+    <h4>Context (Discourse Community)</h4>
+    <div class="note-line">&mdash; context = who you are writing for + why</div>
+    <div class="note-line">&mdash; discourse community = the specific group of people your paper is addressing</div>
+    <div class="note-line">&mdash; this shapes EVERYTHING: what info you include, how deep you go, what vocabulary you use</div>
+    <div class="note-line">&mdash; writing for clinicians &ne; writing for the general public &ne; writing for regulators</div>
+    <div class="note-line example">ex: in the peptides paper my audience is clinical prescribers &rarr; I can use terms like immunogenicity and PEGylation without defining them every time bc they already know</div>
+    <div class="note-line">&mdash; if you don&rsquo;t know your audience you end up either over-explaining or under-explaining</div>
+    <div class="note-line">&mdash; always ask: what does my reader already know? what do they need from me?</div>
+    <h4>Rhetorical Strategies</h4>
+    <div class="note-line"><strong>Ethos (credibility):</strong></div>
+    <div class="note-line sub">&rarr; cite strong sources (peer-reviewed > random websites)</div>
+    <div class="note-line sub">&rarr; use precise vocabulary that shows you understand the field</div>
+    <div class="note-line sub">&rarr; be honest when evidence is weak &mdash; this actually builds trust</div>
+    <div class="note-line sub">&rarr; proper formatting + works cited page = basic ethos (no works cited = instant credibility loss)</div>
+    <div class="note-line" style="margin-top:12px"><strong>Logos (logic):</strong></div>
+    <div class="note-line sub">&rarr; organize paragraphs so each one builds on the last</div>
+    <div class="note-line sub">&rarr; use data and evidence, not just opinions</div>
+    <div class="note-line sub">&rarr; the annotated bibliography helps here &mdash; plan which source goes where BEFORE writing</div>
+    <div class="note-line" style="margin-top:12px"><strong>Pathos (emotion):</strong></div>
+    <div class="note-line sub">&rarr; use sparingly in academic writing but it still matters</div>
+    <div class="note-line sub">&rarr; framing matters: &ldquo;patients desperate for treatment&rdquo; hits different than &ldquo;consumers seeking products&rdquo;</div>
+    <div class="note-line sub">&rarr; the Ozempic hook in my intro works bc it connects to something people already care about</div>
+    <div class="note-takeaway">Quick reminder to self: genre keeps you focused, context keeps you relevant, rhetoric keeps you persuasive. All three work together.</div>
+  </div>
+</div></div>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40)});
+const sections=document.querySelectorAll('section[id]'),navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-200)c=s.id});navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+const observer=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('active');document.body.style.overflow=''}
+document.querySelectorAll('.modal-overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay.active').forEach(m=>closeModal(m.id))});
+</script>
+</body>
+</html>
